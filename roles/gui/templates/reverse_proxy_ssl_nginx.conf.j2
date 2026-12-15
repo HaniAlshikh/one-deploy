@@ -3,7 +3,7 @@
 
 #### cloudserver.org HTTP virtual host
 server {
-        listen 80;
+        listen {{ _listen_prefix }}80;
         server_name {{ one_fqdn | d(_one_primary_vip) }};
 
         ### Permanent redirect to HTTPS (optional)
@@ -12,7 +12,7 @@ server {
 
 #### cloudserver.org HTTPS virtual host
 server {
-        listen 443 ssl;
+        listen {{ _listen_prefix }}443 ssl;
         server_name {{ one_fqdn | d(_one_primary_vip) }};
 
         ### SSL Parameters
